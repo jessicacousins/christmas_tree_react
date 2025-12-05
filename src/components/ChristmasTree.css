@@ -1,0 +1,415 @@
+christmas-scene::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle,
+    transparent 50%,
+    rgba(0, 0, 0, 0.25) 100%
+  );
+  pointer-events: none;
+}
+
+.tree-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.tree-wrapper {
+  position: relative;
+  width: min(500px, 80vw);
+  height: min(700px, 85vh);
+  filter: drop-shadow(0 0 30px rgba(0, 0, 0, 0.7));
+  z-index: 10;
+}
+.tree-wrapper::before {
+  content: "";
+  position: absolute;
+  top: 70px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 480px;
+  height: 600px;
+
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.18) 0%,
+    rgba(255, 255, 255, 0.06) 35%,
+    transparent 100%
+  );
+
+  filter: blur(40px);
+  z-index: -1;
+}
+
+.tree-star {
+  position: absolute;
+  top: -5%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 15%;
+  height: 15%;
+  max-width: 100px;
+  max-height: 100px;
+  background: radial-gradient(circle, #fffac9, #d1a231 70%);
+  clip-path: polygon(
+    50% 0%,
+    61% 38%,
+    98% 35%,
+    69% 58%,
+    80% 95%,
+    50% 75%,
+    20% 95%,
+    31% 58%,
+    2% 35%,
+    39% 38%
+  );
+  animation: starGlow 3s infinite ease-in-out, starRotate 20s infinite linear;
+  filter: drop-shadow(0 0 30px rgba(255, 220, 140, 1));
+  z-index: 100;
+}
+
+@keyframes starGlow {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 20px rgba(255, 220, 140, 0.6));
+  }
+  50% {
+    filter: drop-shadow(0 0 50px rgba(255, 220, 140, 1));
+  }
+}
+
+@keyframes starRotate {
+  0% {
+    transform: translateX(-50%) rotate(0deg);
+  }
+  100% {
+    transform: translateX(-50%) rotate(360deg);
+  }
+}
+
+.tree-layers {
+  position: absolute;
+  top: 10%;
+  width: 100%;
+  height: 75%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.tree-layer {
+  position: relative;
+  border-radius: 50%;
+  height: 3.5%;
+  background: linear-gradient(
+    90deg,
+    #0d2818,
+    #133718,
+    #1e5222,
+    #2b6f32,
+    #214c24,
+    #133718
+  );
+  mask-image: radial-gradient(ellipse at center, black 40%, transparent 100%);
+  animation: sway 6s infinite ease-in-out alternate;
+  filter: brightness(1.1) drop-shadow(0 3px 4px rgba(0, 0, 0, 0.5));
+  margin-bottom: 0.5%;
+}
+
+.tree-layer:nth-child(odd) {
+  animation-duration: 7s;
+}
+
+.tree-layer:nth-child(even) {
+  animation-duration: 5s;
+}
+
+@keyframes sway {
+  0% {
+    transform: translateX(-3px) rotate(0.5deg);
+  }
+  100% {
+    transform: translateX(3px) rotate(-0.5deg);
+  }
+}
+
+.tree-trunk {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 20%;
+  max-width: 100px;
+  height: 15%;
+  background: linear-gradient(90deg, #4b2d15, #2d1809);
+  border-radius: 8px;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.6));
+}
+
+.orn {
+  position: absolute;
+  border-radius: 50%;
+  box-shadow: inset -5px -5px 10px rgba(0, 0, 0, 0.3),
+    0 0 15px rgba(255, 255, 255, 0.2);
+  animation: ornamentFloat 4s infinite ease-in-out alternate;
+  z-index: 50;
+  transform: translate(-50%, -50%);
+}
+
+.orn.small {
+  width: 25px;
+  height: 25px;
+}
+
+.orn.medium {
+  width: 35px;
+  height: 35px;
+}
+
+.orn.large {
+  width: 45px;
+  height: 45px;
+}
+
+.red {
+  background: radial-gradient(circle at 30% 30%, #ff9999, #ff6d6d, #700000);
+}
+
+.blue {
+  background: radial-gradient(circle at 30% 30%, #99ccff, #7db7ff, #003c9b);
+}
+
+.gold {
+  background: radial-gradient(circle at 30% 30%, #fff3cc, #ffe775, #b08800);
+}
+
+.pink {
+  background: radial-gradient(circle at 30% 30%, #ffccff, #ffbaff, #b200b2);
+}
+
+.white {
+  background: radial-gradient(circle at 30% 30%, #ffffff, #f0f0f0, #c9c9c9);
+}
+
+.green {
+  background: radial-gradient(circle at 30% 30%, #ccffcc, #99ff99, #0f8f0f);
+}
+
+.purple {
+  background: radial-gradient(circle at 30% 30%, #e6ccff, #d8a4ff, #6b00b5);
+}
+
+.cyan {
+  background: radial-gradient(circle at 30% 30%, #ccffff, #99ffff, #008b8b);
+}
+
+@keyframes ornamentFloat {
+  0% {
+    transform: translate(-50%, -50%) translateY(0) rotate(0deg);
+  }
+  100% {
+    transform: translate(-50%, -50%) translateY(-5px) rotate(5deg);
+  }
+}
+
+.light-bulb {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  z-index: 60;
+  transform: translate(-50%, -50%);
+  transition: all 0.3s ease;
+}
+
+.light-bulb.on {
+  animation: lightFlicker 2s infinite ease-in-out alternate;
+}
+
+.light-bulb.off {
+  opacity: 0.3;
+}
+
+@keyframes lightFlicker {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 5px currentColor) brightness(1);
+  }
+  50% {
+    filter: drop-shadow(0 0 15px currentColor) brightness(1.3);
+  }
+}
+
+.snow-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.snowflake {
+  position: absolute;
+  background-color: white;
+  border-radius: 50%;
+  animation: snowfall linear infinite;
+}
+
+@keyframes snowfall {
+  0% {
+    transform: translateY(-100px) rotate(0deg);
+  }
+  100% {
+    transform: translateY(calc(100vh + 100px)) rotate(360deg);
+  }
+}
+
+.controls {
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 100;
+}
+
+.light-switch {
+  padding: 12px 24px;
+  background-color: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 30px;
+  color: white;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
+    Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+}
+
+.light-switch:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+  transform: scale(1.05);
+}
+
+.light-switch.on {
+  background-color: rgba(255, 220, 140, 0.2);
+  border-color: rgba(255, 220, 140, 0.5);
+}
+
+@media (max-width: 768px) {
+  .tree-wrapper {
+    width: 90vw;
+    height: 80vh;
+  }
+
+  .orn.small {
+    width: 20px;
+    height: 20px;
+  }
+
+  .orn.medium {
+    width: 28px;
+    height: 28px;
+  }
+
+  .orn.large {
+    width: 36px;
+    height: 36px;
+  }
+
+  .light-bulb {
+    width: 10px;
+    height: 10px;
+  }
+
+  .light-switch {
+    font-size: 14px;
+    padding: 10px 20px;
+  }
+}
+
+@media (max-height: 800px) {
+  .tree-wrapper {
+    height: 90vh;
+  }
+}
+
+.greeting-text {
+  position: absolute;
+  bottom: -70px;
+  width: 100%;
+  text-align: center;
+
+  font-family: "Cinzel", serif;
+  font-size: 38px;
+  letter-spacing: 2px;
+  color: #f7f2d9;
+
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.8),
+    0 0 18px rgba(255, 240, 150, 0.6);
+}
+
+.garland {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffd86b, #b68a16);
+  box-shadow: 0 0 8px rgba(255, 220, 150, 0.7),
+    0 0 14px rgba(255, 200, 100, 0.5);
+  animation: garlandShimmer 2.5s infinite ease-in-out alternate;
+  transform: translate(-50%, -50%);
+}
+
+@keyframes garlandShimmer {
+  0% {
+    filter: brightness(0.9);
+  }
+  100% {
+    filter: brightness(1.4);
+  }
+}
+
+.candle {
+  position: absolute;
+  width: 10px;
+  height: 18px;
+  background: linear-gradient(to bottom, #fffce0, #f8d88a 70%, #b37d33);
+  border-radius: 4px;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 -10px 15px rgba(255, 230, 180, 0.6),
+    0 0 20px rgba(255, 210, 130, 0.4);
+}
+.candle::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -6px;
+  transform: translateX(-50%);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fffce8, #ffd99a);
+  animation: candleFlicker 0.35s infinite alternate;
+  box-shadow: 0 0 10px rgba(255, 240, 190, 0.9),
+    0 0 25px rgba(255, 220, 150, 0.6);
+}
+
+@keyframes candleFlicker {
+  0% {
+    transform: translateX(-50%) scale(1);
+    opacity: 0.75;
+  }
+  100% {
+    transform: translateX(-50%) scale(1.2);
+    opacity: 1;
+  }
+}

@@ -1,0 +1,36 @@
+.snow-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  width: 100vw;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.snowflake {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  top: -10px;
+  background: white;
+  border-radius: 50%;
+  opacity: 0.9;
+  filter: drop-shadow(0 0 3px white);
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  0% {
+    transform: translateY(-10px) translateX(0);
+  }
+  100% {
+    transform: translateY(110vh) translateX(20px);
+  }
+}
+
+.snowflake {
+  left: calc(100vw * var(--x));
+  animation-duration: calc(4s + 6s * var(--d));
+  animation-delay: calc(-6s * var(--d));
+}
