@@ -48,47 +48,37 @@ christmas-scene::after {
 
 .tree-star {
   position: absolute;
-  top: -5%;
+  top: -4%;
   left: 50%;
   transform: translateX(-50%);
-  width: 15%;
-  height: 15%;
-  max-width: 100px;
-  max-height: 100px;
-  background: radial-gradient(circle, #fffac9, #d1a231 70%);
+  width: 14%;
+  max-width: 90px;
+  aspect-ratio: 1;
+  background: radial-gradient(circle, #fff7d1 0%, #e8c463 70%);
   clip-path: polygon(
     50% 0%,
     61% 38%,
-    98% 35%,
+    98% 38%,
     69% 58%,
-    80% 95%,
+    80% 98%,
     50% 75%,
-    20% 95%,
+    20% 98%,
     31% 58%,
-    2% 35%,
+    2% 38%,
     39% 38%
   );
-  animation: starGlow 3s infinite ease-in-out, starRotate 20s infinite linear;
-  filter: drop-shadow(0 0 30px rgba(255, 220, 140, 1));
-  z-index: 100;
+  animation: starSoftPulse 3.5s infinite ease-in-out;
+  filter: drop-shadow(0 0 20px rgba(255, 230, 160, 0.8));
 }
-
-@keyframes starGlow {
-  0%,
-  100% {
-    filter: drop-shadow(0 0 20px rgba(255, 220, 140, 0.6));
+@keyframes starSoftPulse {
+  0% {
+    filter: drop-shadow(0 0 14px rgba(255, 230, 160, 0.6));
   }
   50% {
-    filter: drop-shadow(0 0 50px rgba(255, 220, 140, 1));
-  }
-}
-
-@keyframes starRotate {
-  0% {
-    transform: translateX(-50%) rotate(0deg);
+    filter: drop-shadow(0 0 30px rgba(255, 230, 160, 1));
   }
   100% {
-    transform: translateX(-50%) rotate(360deg);
+    filter: drop-shadow(0 0 14px rgba(255, 230, 160, 0.6));
   }
 }
 
@@ -144,12 +134,17 @@ christmas-scene::after {
   bottom: 0;
   left: 50%;
   transform: translateX(-50%);
-  width: 20%;
-  max-width: 100px;
+  width: 22%;
   height: 15%;
-  background: linear-gradient(90deg, #4b2d15, #2d1809);
-  border-radius: 8px;
-  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.6));
+  background: repeating-linear-gradient(
+    90deg,
+    #5a3c22,
+    #4a2f18 4px,
+    #3b2310 8px
+  );
+  border-radius: 6px;
+  box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.1),
+    0 4px 8px rgba(0, 0, 0, 0.6);
 }
 
 .orn {
@@ -220,16 +215,22 @@ christmas-scene::after {
 
 .light-bulb {
   position: absolute;
-  width: 12px;
-  height: 12px;
+  width: 14px;
+  height: 14px;
   border-radius: 50%;
-  z-index: 60;
   transform: translate(-50%, -50%);
-  transition: all 0.3s ease;
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.4);
 }
-
 .light-bulb.on {
-  animation: lightFlicker 2s infinite ease-in-out alternate;
+  animation: warmGlow 2s infinite ease-in-out alternate;
+}
+@keyframes warmGlow {
+  0% {
+    filter: brightness(1);
+  }
+  100% {
+    filter: brightness(1.45);
+  }
 }
 
 .light-bulb.off {
